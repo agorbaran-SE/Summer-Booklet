@@ -1,15 +1,21 @@
 # San Esteban · Summer Booklet · Year 5
 
-Interactive English grammar revision booklet for Year 5.
+A playful, interactive English revision booklet for Year 5.
 
-## Run locally
-Open `index.html` in a modern browser.
+## Open the booklet
+Visit the GitHub Pages site: https://agorbaran-se.github.io/Summer-Booklet/
 
 ## Features
-- 15 grammar units with explanations and examples
+- 15 grammar units with expanded, kid-friendly explanations
+- Clear example cards and highlighted memory tips
 - Vocabulary in context
-- Typed answers with automatic feedback
-- Final mixed revision
+- Individual **Check answers** and **Try again** buttons for every activity
+- Explanations that show why an answer is incorrect
+- 53 common irregular verbs in a searchable three-form reference chart
+- Additional irregular-verb practice
+- Final mixed revision and vocabulary bank
 - Progress saved locally in the learner's browser
+- **Save PDF / Print** button to create a printable copy of the complete booklet
 
-No build tools or external dependencies are required.
+## Run locally
+Open `index.html` in a modern browser. No build tools or external dependencies are required.
