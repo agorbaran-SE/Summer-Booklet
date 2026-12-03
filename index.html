@@ -22,7 +22,45 @@ h2{font-size:29px;line-height:1.15;color:var(--navy);margin:8px 0 12px}h3{font-s
 footer{margin-top:45px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between}
 @media(max-width:790px){.shell{display:block}aside{position:relative;height:auto;padding:17px}.nav{display:flex;overflow:auto;padding-bottom:5px}.nav button{white-space:nowrap}.navlabel{margin-top:12px}.progress{margin:12px 0}.grid{grid-template-columns:1fr}main{padding-top:18px}}
 @media print{aside,.topline,.actions{display:none!important}.shell{display:block}main{max-width:none;padding:0}.card{break-inside:avoid;box-shadow:none}.hero{background:#eee;color:#111}}
-.tip{margin:15px 0 18px;padding:13px 15px;border-left:4px solid var(--gold);background:#fff7e8;border-radius:0 10px 10px 0;font-size:14px;line-height:1.6}.rule-copy{font-size:15px;line-height:1.75;color:#33464d}.pdf-btn{background:var(--gold);color:#342b1c;border:0;border-radius:9px;padding:8px 12px;font-weight:800;font-size:12px;cursor:pointer;white-space:nowrap}.pdf-btn:hover{filter:brightness(.97)}</style>
+.tip{margin:15px 0 18px;padding:13px 15px;border-left:4px solid var(--gold);background:#fff7e8;border-radius:0 10px 10px 0;font-size:14px;line-height:1.6}.rule-copy{font-size:15px;line-height:1.75;color:#33464d}.pdf-btn{background:var(--gold);color:#342b1c;border:0;border-radius:9px;padding:8px 12px;font-weight:800;font-size:12px;cursor:pointer;white-space:nowrap}.pdf-btn:hover{filter:brightness(.97)}
+/* Year 5 readability and child-friendly learning design */
+body{font-size:18px;line-height:1.7}
+main{max-width:1160px}
+aside{padding:28px 20px}
+.progress{font-size:14px}
+.navlabel{font-size:12px;margin:23px 9px 9px}
+.nav button{font-size:14px;padding:10px 12px}
+.topline{font-size:14px}
+.pill{font-size:13px;padding:7px 12px}
+.hero{padding:clamp(32px,5vw,58px);border-radius:26px}
+.hero p{font-size:18px;line-height:1.7}
+.kicker,.tag{font-size:13px;letter-spacing:.14em}
+h2{font-size:clamp(31px,3.5vw,38px);line-height:1.2}
+h3{font-size:23px;line-height:1.3}
+.card{padding:26px;border-radius:19px;margin:18px 0}
+.grid{gap:14px}
+.mini{padding:18px;font-size:16px;line-height:1.55;border:1px solid #d8e9e4}
+.mini b{font-size:13px;margin-bottom:7px}
+.vocab{gap:9px}
+.word{font-size:14px;padding:6px 12px}
+.question{padding:17px 0}
+.question p{font-size:17px;line-height:1.55;font-weight:600}
+.answer{max-width:680px;font-size:17px;padding:13px 15px;border-radius:11px;min-height:49px}
+.feedback{font-size:16px;line-height:1.65;margin-top:10px}
+.feedback.correct{background:#eaf7ee;border:1px solid #a9d6b6;border-radius:12px;padding:12px 15px}
+.feedback.incorrect{background:#fff1ee;border:1px solid #efb7ad;border-radius:12px;padding:14px 16px;color:#85352d;font-weight:500}
+.btn{font-size:16px;padding:12px 18px;border-radius:11px}
+.score{font-size:15px}
+.rule-copy{font-size:19px;line-height:1.85;color:#1f343d;font-weight:500;background:#eef7fb;border:2px solid #c8e2ee;border-left:7px solid #267c80;border-radius:16px;padding:22px 24px;margin:15px 0 18px}
+.tip{font-size:17px;line-height:1.75;padding:17px 20px;background:#fff5dc;border:2px solid #f1d28a;border-left:8px solid #e5a64b;border-radius:14px;color:#493918;margin:18px 0}
+.tip b{display:block;font-size:14px;letter-spacing:.1em;color:#8b5b13;margin-bottom:5px}
+#unitPage>.tag{display:inline-block;background:#eaf3f1;padding:7px 12px;border-radius:99px}
+#unitPage>h2{margin-top:13px}
+#unitPage>.muted{font-size:17px}
+.unit-lead{font-size:16px;color:#5c6e74;margin-top:10px}
+.pdf-btn{font-size:14px;padding:10px 15px;border-radius:11px}
+@media(max-width:790px){body{font-size:17px}.nav button{font-size:13px}.card{padding:19px}.rule-copy{font-size:18px;padding:17px}.tip{font-size:16px}}
+</style>
 </head>
 <body>
 <div class="shell">
@@ -95,12 +133,30 @@ function clean(s){return String(s||"").toLowerCase().trim().replace(/[’']/g,"'
 function addQuestion(parent,prompt,answer){let wrap=document.createElement("div");wrap.className="question";let p=document.createElement("p");p.textContent=prompt;let input=document.createElement("input");input.className="answer";input.type="text";input.autocomplete="off";input.dataset.answer=answer;let fb=document.createElement("div");fb.className="feedback";wrap.append(p,input,fb);parent.append(wrap)}
 function renderUnit(i){let u=units[i],root=document.getElementById("unitPage");root.innerHTML="";let tag=document.createElement("div");tag.className="tag";tag.textContent="UNIT "+String(i+1).padStart(2,"0")+" · GRAMMAR";root.append(tag);let h=document.createElement("h2");h.textContent=u.title;root.append(h);let ctx=document.createElement("p");ctx.className="muted";ctx.textContent=u.context;root.append(ctx);
 let vc=document.createElement("div");vc.className="card";let vh=document.createElement("h3");vh.textContent="Vocabulary in context";vc.append(vh);let words=document.createElement("div");words.className="vocab";u.words.split("|").forEach(w=>{let s=document.createElement("span");s.className="word";s.textContent=w;words.append(s)});vc.append(words);root.append(vc);
-let rule=document.createElement("div");rule.className="card";let rh=document.createElement("h3");rh.textContent="LET'S REMEMBER!";let rp=document.createElement("p");rp.className="rule-copy";rp.textContent=u.rule;let tip=document.createElement("div");tip.className="tip";let tipLabel=document.createElement("b");tipLabel.textContent="REMEMBER! ";tip.append(tipLabel,document.createTextNode(u.tip));rule.append(rh,rp,tip);let grid=document.createElement("div");grid.className="grid";u.examples.forEach(([a,b])=>{let m=document.createElement("div");m.className="mini";let strong=document.createElement("b");strong.textContent=a.toUpperCase();let t=document.createElement("div");t.textContent=b;m.append(strong,t);grid.append(m)});rule.append(grid);root.append(rule);
+let rule=document.createElement("div");rule.className="card";let rh=document.createElement("h3");rh.textContent="LET'S LEARN THE RULE!";let rp=document.createElement("p");rp.className="rule-copy";rp.textContent=u.rule;let ruleLead=document.createElement("div");ruleLead.className="unit-lead";ruleLead.textContent="Read this carefully. These are the important steps to remember:";let tip=document.createElement("div");tip.className="tip";let tipLabel=document.createElement("b");tipLabel.textContent="REMEMBER!";let tipText=document.createElement("span");tipText.textContent=u.tip;tip.append(tipLabel,tipText);rule.append(rh,ruleLead,rp,tip);let grid=document.createElement("div");grid.className="grid";u.examples.forEach(([a,b])=>{let m=document.createElement("div");m.className="mini";let strong=document.createElement("b");strong.textContent=a.toUpperCase();let t=document.createElement("div");t.textContent=b;m.append(strong,t);grid.append(m)});rule.append(grid);root.append(rule);
 let qNum=0;u.tasks.forEach(task=>{let card=document.createElement("div");card.className="card";let h=document.createElement("h3");h.textContent=task.title;card.append(h);if(task.items)task.items.forEach(([q,a])=>{qNum++;addQuestion(card,q,a)});if(task.prompt){let p=document.createElement("p");p.className="muted";p.textContent=task.prompt;let ta=document.createElement("textarea");ta.className="answer";ta.rows=4;ta.style.maxWidth="100%";ta.placeholder="Write your ideas here…";card.append(p,ta)}root.append(card)});
 let actions=document.createElement("div");actions.className="actions";let check=document.createElement("button");check.className="btn";check.textContent="Check answers";let reset=document.createElement("button");reset.className="btn secondary";reset.textContent="Try again";let score=document.createElement("span");score.className="score";score.textContent="Complete the activities to check your work.";check.onclick=()=>grade(root,i,score);reset.onclick=()=>{root.querySelectorAll("input.answer").forEach(x=>{x.value="";x.parentElement.querySelector(".feedback").textContent=""});score.textContent="Try again when you are ready."};actions.append(check,reset,score);root.append(actions);let saved=JSON.parse(localStorage.getItem("seYear5Progress")||"{}");if(saved[i+1])score.textContent="Best saved score: "+saved[i+1].score+"/"+saved[i+1].total}
-function grade(root,i,score){let inputs=[...root.querySelectorAll("input.answer")],right=0;inputs.forEach(x=>{let ok=clean(x.dataset.answer)===clean(x.value);let fb=x.parentElement.querySelector(".feedback");if(ok){right++;fb.className="feedback correct";fb.textContent="Correct! Well done."}else{fb.className="feedback incorrect";fb.textContent="Not quite. Check the grammar rule and try again. Suggested answer: "+x.dataset.answer}});score.textContent="Your score: "+right+" / "+inputs.length;let data=JSON.parse(localStorage.getItem("seYear5Progress")||"{}");if(!data[i+1]||right>=data[i+1].score)data[i+1]={score:right,total:inputs.length,done:right===inputs.length};localStorage.setItem("seYear5Progress",JSON.stringify(data));updateProgress()}
+function whyIncorrect(unitNo){const reasons={
+1:"The Present Simple must match the subject. In positive sentences, HE, SHE and IT usually need -s or -es. In questions and negatives, use DO/DOES or DON'T/DOESN'T, then keep the main verb in its base form.",
+2:"The Present Continuous needs TWO parts: AM, IS or ARE + a verb ending in -ing. Check which form of BE matches the subject, then check the -ing spelling.",
+3:"First decide what the sentence means. A routine or fact uses the Present Simple. Something happening now or a temporary situation uses the Present Continuous. Look for clues such as usually, every day, now or at the moment.",
+4:"The Simple Past describes a finished past action. In positive sentences, use the past form. In questions and negatives, use DID or DIDN'T + the base verb. After DID, never use the past form again.",
+5:"The Past Continuous needs WAS or WERE + verb-ing. Match WAS with I/he/she/it and WERE with you/we/they. Check that you included both parts.",
+6:"A longer action already in progress uses the Past Continuous. A shorter event that happens during it uses the Simple Past. WHEN and WHILE help you connect the two actions.",
+7:"A comparative compares TWO things and often uses THAN. A superlative compares one thing with a whole group and uses THE. Also check adjective spelling and irregular forms like good → better → the best.",
+8:"The Present Perfect is HAVE or HAS + the past participle. Check the subject (I/you/we/they = have; he/she/it = has). Also check the meaning: SINCE is a starting point, FOR is a length of time, JUST is very recent, ALREADY is before now, and NEVER means not at any time.",
+9:"For a negative, use HAVEN'T or HASN'T + past participle. For a question, put HAVE or HAS before the subject. EVER asks about an experience; YET usually goes at the end of a question or negative sentence.",
+10:"Check the question order: question word + HAVE/HAS + subject + past participle. For a Yes/No question, start with HAVE or HAS. HOW MANY asks for a number; HOW LONG asks about duration.",
+11:"Use the Present Perfect when you do not say exactly when something happened. Use the Simple Past with a finished time such as yesterday, last week, two days ago or in 2024. The time clue helps you choose.",
+12:"GOING TO needs the correct form of BE: am/is/are + going to + base verb. Do not leave out AM/IS/ARE, and do not add -s or -ed to the verb after GOING TO.",
+13:"WILL is followed by the base form of the verb. Do not add -s or TO after WILL. Use WILL for predictions, promises, offers and decisions made at the moment of speaking.",
+14:"In the First Conditional, the IF part uses the Present Simple. The result part uses WILL + base verb. Do not put WILL directly after IF.",
+15:"A good question needs the correct word order and helper. Check the tense: DO/DOES for Present Simple, DID for Simple Past, HAVE/HAS for Present Perfect, BE for continuous forms, and WILL for future questions. After DO, DOES or DID, use the base verb."
+};return reasons[unitNo]||"Look again at the grammar explanation. Check the subject, the tense, the auxiliary verb and the form of the main verb. Then try the sentence again."}
+function showErrorFeedback(fb,typed,expected,unitNo){fb.className="feedback incorrect";const lead=typed.trim()?"You wrote: “"+typed+"”":"You haven't typed an answer yet.";fb.textContent=lead+" Correct answer: "+expected+". WHY? "+whyIncorrect(unitNo)}
+function grade(root,i,score){let inputs=[...root.querySelectorAll("input.answer")],right=0;inputs.forEach(x=>{let ok=clean(x.dataset.answer)===clean(x.value);let fb=x.parentElement.querySelector(".feedback");if(ok){right++;fb.className="feedback correct";fb.textContent="Great work! That's correct. Keep going!"}else{showErrorFeedback(fb,x.value,x.dataset.answer,i+1)}});score.textContent="Your score: "+right+" / "+inputs.length;let data=JSON.parse(localStorage.getItem("seYear5Progress")||"{}");if(!data[i+1]||right>=data[i+1].score)data[i+1]={score:right,total:inputs.length,done:right===inputs.length};localStorage.setItem("seYear5Progress",JSON.stringify(data));updateProgress()}
 function updateProgress(){let data=JSON.parse(localStorage.getItem("seYear5Progress")||"{}"),done=Object.values(data).filter(x=>x.done).length,pct=Math.round(done/units.length*100);document.getElementById("pct").textContent=pct+"%";document.getElementById("fill").style.width=pct+"%";document.getElementById("done").textContent=done+" of "+units.length+" units completed"}
-function buildFinal(){let root=document.getElementById("finalItems");finalQs.forEach(([q,a])=>addQuestion(root,q,a));let actions=document.createElement("div");actions.className="actions";let btn=document.createElement("button");btn.className="btn";btn.textContent="Check answers";let score=document.createElement("span");score.className="score";btn.onclick=()=>{let n=0,ins=[...root.querySelectorAll("input")];ins.forEach(x=>{let ok=clean(x.dataset.answer)===clean(x.value);let fb=x.parentElement.querySelector(".feedback");if(ok)n++;fb.className="feedback "+(ok?"correct":"incorrect");fb.textContent=ok?"Correct!":"Suggested answer: "+x.dataset.answer});score.textContent="Score: "+n+" / "+ins.length};actions.append(btn,score);root.append(actions)}
+function buildFinal(){let root=document.getElementById("finalItems");finalQs.forEach(([q,a])=>addQuestion(root,q,a));let actions=document.createElement("div");actions.className="actions";let btn=document.createElement("button");btn.className="btn";btn.textContent="Check answers";let score=document.createElement("span");score.className="score";const relatedUnits=[3,6,7,8,9,11,12,13,14,1,9,5];btn.onclick=()=>{let n=0,ins=[...root.querySelectorAll("input")];ins.forEach((x,i)=>{let ok=clean(x.dataset.answer)===clean(x.value);let fb=x.parentElement.querySelector(".feedback");if(ok){n++;fb.className="feedback correct";fb.textContent="Great work! That's correct. Keep going!"}else{showErrorFeedback(fb,x.value,x.dataset.answer,relatedUnits[i])}});score.textContent="Score: "+n+" / "+ins.length};actions.append(btn,score);root.append(actions)}
 function buildVocab(){let root=document.getElementById("vocabItems");vocab.forEach(([title,...words])=>{let c=document.createElement("div");c.className="card";let h=document.createElement("h3");h.textContent=title;let line=document.createElement("div");line.className="vocab";words.forEach(w=>{let s=document.createElement("span");s.className="word";s.textContent=w;line.append(s)});c.append(h,line);root.append(c)})}
 
 function escapePrint(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
