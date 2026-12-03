@@ -3,7 +3,7 @@
 A playful, interactive English revision booklet for Year 5.
 
 ## Open the booklet
-Visit the GitHub Pages site: https://agorbaran-se.github.io/Summer-Booklet/
+https://agorbaran-se.github.io/Summer-Booklet/
 
 ## Features
 - 15 grammar units with expanded, kid-friendly explanations
@@ -15,7 +15,11 @@ Visit the GitHub Pages site: https://agorbaran-se.github.io/Summer-Booklet/
 - Additional irregular-verb practice
 - Final mixed revision and vocabulary bank
 - Progress saved locally in the learner's browser
-- **Save PDF / Print** button to create a printable copy of the complete booklet
+- **Save PDF** directly downloads the complete booklet
+- **Print booklet** opens the browser print dialog as a fallback; choose "Save as PDF" there
+
+## PDF export
+The browser uses html2pdf.js to create the PDF client-side. The library is loaded from cdnjs, so the learner needs an internet connection for the direct-download button. If the library cannot load or the browser blocks the download, use **Print booklet** and select **Save as PDF**.
 
 ## Run locally
-Open `index.html` in a modern browser. No build tools or external dependencies are required.
+Open `index.html` in a modern browser. The PDF export uses the html2pdf.js browser library from cdnjs.
