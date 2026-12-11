@@ -319,6 +319,7 @@ function buildVocab(){let root=document.getElementById("vocabItems");vocab.forEa
 function escapePrint(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 
 function buildBookletHTML(){
+ // Printable version intentionally excludes on-screen answer fields and feedback labels such as “Your answer”.
  const unitPages=units.map(function(u,i){
   const examples=u.examples.map(function(pair){return "<tr><th>"+escapePrint(pair[0])+"</th><td>"+escapePrint(pair[1])+"</td></tr>"}).join("");
   const irregularTable=i===3?"<h2>Irregular verbs: base form, Past Simple and Past Participle</h2><p>Regular verbs usually add -ed. Irregular verbs change in different ways. Use the Past Simple column for finished actions and the Past Participle column with HAVE or HAS.</p><table><tr><th>Base form</th><th>Past Simple</th><th>Past Participle</th></tr>"+irregularVerbs.map(function(row){return "<tr>"+row.map(function(word){return "<td>"+escapePrint(word)+"</td>"}).join("")+"</tr>"}).join("")+"</table><p><b>Remember:</b> READ is spelled the same in all three forms, but the last two forms sound like “red”.</p>":"";
